@@ -22,6 +22,20 @@ TEST_F(ReportParserTest, ValidInput)
     EXPECT_EQ(report.GetLevels(), expected_levels);
 }
 
+TEST_F(ReportParserTest, OtherValidInput)
+{
+    // Arrange
+    std::string input = "5 4 3 2 1";
+
+    // Act
+    Report report = report_parser.Parse(input);
+
+    // Assert
+    std::vector<int> expected_levels = {5, 4, 3, 2, 1};
+    EXPECT_EQ(report.GetLevels(), expected_levels);
+}
+
+
 TEST_F(ReportParserTest, EmptyInput)
 {
     // Arrange

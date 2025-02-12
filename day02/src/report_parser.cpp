@@ -12,15 +12,7 @@ ReportParser::~ReportParser()
 
 Report ReportParser::Parse(const std::string &line) const
 {
-    return Report({1, 2, 3, 4, 5});
-}
-
-void ReportParser::ValidateInput(const std::string &line) const
-{
-    if (line.empty())
-    {
-        throw std::runtime_error("Input line is empty");
-    }
+    return Report(ParseLevels(line));
 }
 
 std::vector<int> ReportParser::ParseLevels(const std::string &line) const
@@ -46,3 +38,12 @@ std::vector<int> ReportParser::ParseLevels(const std::string &line) const
 
     return levels;
 }
+
+void ReportParser::ValidateInput(const std::string &line) const
+{
+    if (line.empty())
+    {
+        throw std::runtime_error("Input line is empty");
+    }
+}
+
