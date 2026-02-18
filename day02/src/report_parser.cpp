@@ -26,16 +26,6 @@ std::vector<int> ReportParser::ParseLevels(const std::string &line) const
         levels.push_back(number);
     }
 
-    if (stream.fail() && !stream.eof())
-    {
-        throw std::runtime_error("Invalid input format: " + line);
-    }
-
-    if (levels.size() == 0)
-    {
-        throw std::runtime_error("Input line is empty");
-    }
-
     return levels;
 }
 
